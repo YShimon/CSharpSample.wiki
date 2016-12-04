@@ -1,6 +1,6 @@
 Linq to Objectのサンプルコード
 
-# 要素の取得（単一）
+#1 要素の取得（単一）
    ElementAtの動作
    ElementAtOrDefaultの動作
    First
@@ -10,7 +10,7 @@ Linq to Objectのサンプルコード
    Single
    SingleOrDefault
 
-# 要素の取得（複数）
+#2 要素の取得（複数）
    Whereの動作(sampleDataのIdのリストを取得 SampleData001がnullでない要素のみを取得)
    Distinct
    Skip
