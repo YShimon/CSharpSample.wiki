@@ -1,1 +1,11 @@
 Linq to Objectのサンプルコード
+
+要素の取得（単一）
+   ElementAtの動作
+   ElementAtOrDefaultの動作
+   First
+   FirstOrDefault
+   Last
+   LastOrDefault
+   Single
+   SingleOrDefault
