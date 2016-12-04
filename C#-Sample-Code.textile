@@ -1,4 +1,4 @@
-C# Sample Codeのwikiになります。
+C# Sample Codeのwikiのメインページになります。
 
 開発環境
  Visual Studio 2015 Community
