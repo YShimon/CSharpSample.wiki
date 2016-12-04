@@ -9,3 +9,59 @@ Linq to Objectのサンプルコード
    LastOrDefault
    Single
    SingleOrDefault
+
+要素の取得（複数）
+   Whereの動作(sampleDataのIdのリストを取得 SampleData001がnullでない要素のみを取得)
+   Distinct
+   Skip
+   SkipWhile
+   Take
+   TakeWhile
+
+集計
+   Max
+   Min
+   Average
+   Sum
+   Count
+   Aggregate
+
+判定
+   All
+   Any
+   Contains
+   SequenceEqual
+
+集合
+   Union
+   Except
+   Intersect
+
+ソート
+   OrderBy
+   OrderByDescending
+   ThenBy
+   ThenByDescending
+   Reverse
+
+射影
+   Selectの動作(sampleDataのIdのリストを取得)
+   GroupBy
+   SelectMany
+
+結合
+   Create Sample Data
+   Join (Nullがあると結合できない)
+   GroupJoin
+   Concat
+   Zip
+   DefaultIfEmpty
+
+変換
+   OfType
+   Cast
+   ToArray
+   ToDictionary
+   ToList
+   ToLookup
+   AsEnumerable
