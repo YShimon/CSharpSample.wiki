@@ -1,1 +1,1 @@
-Welcome to the CSharpSample wiki!
+C#のSample Codeのページです。
