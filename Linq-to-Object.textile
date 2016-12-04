@@ -18,7 +18,7 @@ Linq to Objectのサンプルコード
    Take
    TakeWhile
 
-集計
+#3 集計
    Max
    Min
    Average
@@ -26,30 +26,30 @@ Linq to Objectのサンプルコード
    Count
    Aggregate
 
-判定
+#4 判定
    All
    Any
    Contains
    SequenceEqual
 
-集合
+#5 集合
    Union
    Except
    Intersect
 
-ソート
+#6 ソート
    OrderBy
    OrderByDescending
    ThenBy
    ThenByDescending
    Reverse
 
-射影
+#7 射影
    Selectの動作(sampleDataのIdのリストを取得)
    GroupBy
    SelectMany
 
-結合
+#8 結合
    Create Sample Data
    Join (Nullがあると結合できない)
    GroupJoin
@@ -57,7 +57,7 @@ Linq to Objectのサンプルコード
    Zip
    DefaultIfEmpty
 
-変換
+#9 変換
    OfType
    Cast
    ToArray
