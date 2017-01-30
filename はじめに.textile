@@ -1,0 +1,6 @@
+このCSharpSampleをダウンロードした後の使い方
+
+このサンプルコードの開発環境
+ Visual Studio 2015 Professional
+ Windows 10 (OSビルド 14393.447)
+
