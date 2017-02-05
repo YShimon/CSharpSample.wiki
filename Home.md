@@ -10,5 +10,5 @@ Welcome to the CSharpSample wiki!
   Linq(to Object)で使用できる拡張メソッドについて  
 ####5. データベースへのアクセス  
   SQL Serverへのアクセス方法  
-  Linq to SQLを利用したデータの取得
+  Linq to SQLを利用したデータの取得  
   Dapper(軽量O/Rマッパー)を利用したデータの取得
