@@ -1,6 +1,4 @@
-Welcome to the CSharpSample wiki!
-
-**目次**  
+**Index**  
 
 **0. はじめに**  
   プログラムの動作環境・準備等について  
