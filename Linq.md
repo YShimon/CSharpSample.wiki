@@ -1,54 +1,73 @@
 
 Linq(to Object)のサンプルコードを実装してます。  
 
-Source File **[LinqToObjectSample.cs]**  
-コードで利用しているデータは、[こちら](#sample-data)  
+Source File => **[LinqSample.cs](https://github.com/YShimon/CSharpSample/blob/master/CSharpSample/SampleCode/Linq/LinqSample.cs)**  
+  
 
 <h2>1. 要素の取得(単一) </h2> 
 
-**ElementAtの動作**  
+***ElementAtの動作コマンド***  
 
 ```
-  Console.WriteLine("\nsampleData.ElementAtで取得した値を表示します 。");  
-  Console.WriteLine($"sampleData.ElementAt(0).Idの値={sampleData001.ElementAt(0).Id}");  
-  Console.WriteLine($"sampleData.ElementAt(1).Idの値={sampleData001.ElementAt(1).Id}");
+.\CSharpSample.exe 4 1
 ```
 
-プログラムを実行すると、下記のように表示されます。
-````
-sampleData.ElementAtで取得した値を表示します 。
-sampleData.ElementAt(0).Idの値=1
-sampleData.ElementAt(1).Idの値=3
-````
-  
-  
-**ElementAtOrDefaultの動作**
-
+***ElementAtのサンプルコード***
 ```
-Console.WriteLine("\nsampleData.ElementAtOrDefaultで取得した値を表示します 。");
-Console.WriteLine($"sampleData.ElementAtDefault(0).Idの値={sampleData001.ElementAtOrDefault(0).Id}");
-Console.WriteLine($"sampleData.ElementAtDefault(1).Idの値={sampleData001.ElementAtOrDefault(1).Id}");
-try
+/// <summary>
+/// 要素の取得（単一）
+/// ElementAtのサンプル
+/// </summary>
+private void ElementAt()
 {
-    Console.WriteLine($"sampleData.ElementAtDefault(6).Idの値={sampleData001.ElementAtOrDefault(6).Id}");
+    // コレクションsaampleDataからインデックスを指定して値を取得する
+    // インデックスが範囲外の場合は、例外発生（例外を発生させたくない場合は、ElementAtOrDefaultを利用する）
+    Console.WriteLine("------------------------------");
+    Console.WriteLine("Enumerable.ElementAtのサンプルです");
+    Console.WriteLine("------------------------------");
+    Console.WriteLine($"\tsampleData.ElementAt(0).Idの値 = {sampleData001.ElementAt(0).Id}");
+    Console.WriteLine($"\tsampleData.ElementAt(1)の値    = {sampleData001.ElementAt(1).Id}");
+    Console.WriteLine(" ");
+    Console.WriteLine("インデックスが範囲外(sampleData001.ElementAt(10))の値を取得しようとすると、例外が発生します");
+    Console.WriteLine(" ");
+
+    // 配列が範囲外のため、例外が発生します
+    var sample = sampleData001.ElementAt(10);
 }
-catch
+```  
+
+<br>
+<br>  
+  
+***ElementAtOrDefaultの動作コマンド***  
+
+```
+.\CSharpSample.exe 4 2
+```
+  
+***ElementAtOrDefaultのサンプルコード***
+
+```
+/// <summary>
+/// 要素の取得（単一）
+/// ElementAtOrDefaultのサンプル
+/// </summary>
+private void ElementAtOrDefault()
 {
-    Console.WriteLine("sampleData.ElementAtOrDefault(6).Idは、NULLなので、Exceptionが発生します。");
-    Console.WriteLine("Exeptionを回避するには、sampleData.ElementAtOrDefault(6)?.Idとします。");
-    Console.WriteLine($"sampleData.ElementAtDefault(6).Idの値={sampleData001.ElementAtOrDefault(6)?.Id}");
+    // コレクションsaampleDataからインデックスを指定して値を取得する
+    // インデックスが範囲外の場合は、規定値を戻す
+    Console.WriteLine("------------------------------");
+    Console.WriteLine("Enumerable.ElementAtOrDefaultのサンプルです");
+    Console.WriteLine("------------------------------");
+    Console.WriteLine($"\tsampleData.ElementAtOrDefault(0).Idの値 = {sampleData001.ElementAtOrDefault(0).Id}");
+    Console.WriteLine($"\tsampleData.ElementAtOrDefault(1)の値    = {sampleData001.ElementAtOrDefault(1)}");
+    Console.WriteLine(" ");
+    Console.WriteLine("インデックスが範囲外(sampleData001.ElementAtOrDefault(10))の値を取得しようとすると、Nullが取得されます");
+    Console.WriteLine(" ");
+    Console.WriteLine($"\tsampleData.ElementAtOrDefault(10)の値   = {sampleData001.ElementAtOrDefault(10)}");
+    Console.WriteLine(" ");
 }
 ```
-
-プログラムを実行すると、下記のように表示されます。
-````
-sampleData.ElementAtOrDefaultで取得した値を表示します 。
-sampleData.ElementAtDefault(0).Idの値=1
-sampleData.ElementAtDefault(1).Idの値=3
-sampleData.ElementAtOrDefault(6).Idは、NULLなので、Exceptionが発生します。
-Exeptionを回避するには、sampleData.ElementAtOrDefault(6)?.Idとします。
-sampleData.ElementAtDefault(6).Idの値=
-````
 
    First  
    FirstOrDefault  
@@ -136,50 +155,3 @@ Sample Collection[**sampleData001**]の内容
 |6|null|null|
 |7|8|8|
 
-データを生成しているコード
-```
-public class SampleData001 : BaseSampleData
-{
-    public int Id { get; set; }
-
-    public int? LinkId { get; set; }
-
-    var linkIds = new[]
-    {
-        new SampleData001()
-        {
-            Id = 1,
-            LinkId = 10,
-        },
-        new SampleData001()
-        {
-            Id = 3,
-            LinkId = 10,
-        },
-        new SampleData001()
-        {
-            Id = 2,
-            LinkId = 10,
-        },
-        new SampleData001()
-        {
-            Id = 4,
-            LinkId = 5,
-        },
-        new SampleData001()
-        {
-            Id = 5,
-            LinkId = 5,
-        },
-        new SampleData001()
-        {
-            Id = 6,
-        },
-        null,
-        new SampleData001()
-        {
-            Id = 8,
-            LinkId = 8,
-        },
-    };
-```
