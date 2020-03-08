@@ -1,12 +1,13 @@
 
-Linq(to Object)のサンプルコードを実装してます。  
+## Linq(to Object)のサンプル  
 
-Source File => **[Linq/Program.cs](https://github.com/YShimon/CSharpSample/blob/master/Linq/Program.cs)**  
+Source Fileはこちら→  **[Linq/Program.cs](https://github.com/YShimon/CSharpSample/blob/master/Linq/Program.cs)**  
   
 
 <h2>1. 要素の取得(単一) </h2> 
 
-***ElementAtのサンプルコード***
+***拡張メソッド:ElementAt***  
+機能:コレクションにインデックスを指定して値を取得する
 ```
 /// <summary>
 /// 要素の取得（単一） 
@@ -41,8 +42,8 @@ private static void ElementAt()
 <br>
 <br>  
     
-***ElementAtOrDefaultのサンプルコード***
-
+***拡張メソッド:ElementAtOrDefault***  
+機能:コレクションにインデックスを指定して値を取得する(インデックスが範囲外の場合は、規定値(null)を戻す)
 ```
 /// <summary>
 /// 要素の取得（単一） ElementAtOrDefaultのサンプル
