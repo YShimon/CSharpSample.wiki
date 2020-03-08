@@ -1,71 +1,74 @@
 
 Linq(to Object)のサンプルコードを実装してます。  
 
-Source File => **[LinqSample.cs](https://github.com/YShimon/CSharpSample/blob/master/CSharpSample/SampleCode/Linq/LinqSample.cs)**  
+Source File => **[Linq/Program.cs](https://github.com/YShimon/CSharpSample/blob/master/Linq/Program.cs)**  
   
 
 <h2>1. 要素の取得(単一) </h2> 
 
-***ElementAtの動作コマンド***  
-
-```
-.\CSharpSample.exe 4 1
-```
-
 ***ElementAtのサンプルコード***
 ```
 /// <summary>
-/// 要素の取得（単一）
+/// 要素の取得（単一） 
 /// ElementAtのサンプル
 /// </summary>
-private void ElementAt()
+private static void ElementAt()
 {
     // コレクションsaampleDataからインデックスを指定して値を取得する
     // インデックスが範囲外の場合は、例外発生（例外を発生させたくない場合は、ElementAtOrDefaultを利用する）
+    var elementAt0 = sampleData001.ElementAt(0).Id;
+    var elementAt1 = sampleData001.ElementAt(1).Id;
+
+    // 取り扱いデータを表示します
+    ShowSample001();
+
+    // 結果を表示します
     Console.WriteLine("------------------------------");
     Console.WriteLine("Enumerable.ElementAtのサンプルです");
     Console.WriteLine("------------------------------");
-    Console.WriteLine($"\tsampleData.ElementAt(0).Idの値 = {sampleData001.ElementAt(0).Id}");
-    Console.WriteLine($"\tsampleData.ElementAt(1)の値    = {sampleData001.ElementAt(1).Id}");
-    Console.WriteLine(" ");
+    Console.WriteLine($"\tsampleData.ElementAt(0).Id = {elementAt0}");
+    Console.WriteLine($"\tsampleData.ElementAt(1)    = {elementAt1}");
+    Console.WriteLine($"{Environment.NewLine}");
     Console.WriteLine("インデックスが範囲外(sampleData001.ElementAt(10))の値を取得しようとすると、例外が発生します");
-    Console.WriteLine(" ");
+    Console.WriteLine($"{Environment.NewLine}");
 
     // 配列が範囲外のため、例外が発生します
-    var sample = sampleData001.ElementAt(10);
+    // ちなみに、_(アンダーバー)は廃棄を意味しています
+    _ = sampleData001.ElementAt(10);
 }
 ```  
 
 <br>
 <br>  
-  
-***ElementAtOrDefaultの動作コマンド***  
-
-```
-.\CSharpSample.exe 4 2
-```
-  
+    
 ***ElementAtOrDefaultのサンプルコード***
 
 ```
 /// <summary>
-/// 要素の取得（単一）
-/// ElementAtOrDefaultのサンプル
+/// 要素の取得（単一） ElementAtOrDefaultのサンプル
 /// </summary>
-private void ElementAtOrDefault()
+private static void ElementAtOrDefault()
 {
     // コレクションsaampleDataからインデックスを指定して値を取得する
     // インデックスが範囲外の場合は、規定値を戻す
+    var elementAtOrDefault00 = sampleData001.ElementAtOrDefault(0).Id;
+    var elementAtOrDefault01 = sampleData001.ElementAtOrDefault(1);
+    var elementAtOrDefault10 = sampleData001.ElementAtOrDefault(10);
+
+    // 取り扱いデータを表示します
+    ShowSample001();
+
+    // 結果を表示します
     Console.WriteLine("------------------------------");
     Console.WriteLine("Enumerable.ElementAtOrDefaultのサンプルです");
     Console.WriteLine("------------------------------");
-    Console.WriteLine($"\tsampleData.ElementAtOrDefault(0).Idの値 = {sampleData001.ElementAtOrDefault(0).Id}");
-    Console.WriteLine($"\tsampleData.ElementAtOrDefault(1)の値    = {sampleData001.ElementAtOrDefault(1)}");
-    Console.WriteLine(" ");
+    Console.WriteLine($"\tsampleData.ElementAtOrDefault(0).Id = {elementAtOrDefault00}");
+    Console.WriteLine($"\tsampleData.ElementAtOrDefault(1)    = {elementAtOrDefault01}");
+    Console.WriteLine($"{Environment.NewLine}");
     Console.WriteLine("インデックスが範囲外(sampleData001.ElementAtOrDefault(10))の値を取得しようとすると、Nullが取得されます");
-    Console.WriteLine(" ");
-    Console.WriteLine($"\tsampleData.ElementAtOrDefault(10)の値   = {sampleData001.ElementAtOrDefault(10)}");
-    Console.WriteLine(" ");
+    Console.WriteLine($"{Environment.NewLine}");
+    Console.WriteLine($"\tsampleData.ElementAtOrDefault(10)   = {elementAtOrDefault10}");
+    Console.WriteLine($"{Environment.NewLine}");
 }
 ```
 
